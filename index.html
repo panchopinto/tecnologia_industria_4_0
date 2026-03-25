@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Actividad CodePen | Simulación de Cultivo Inteligente</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Actividad interactiva</p>
+      <h1>Simulación de Cultivo Inteligente</h1>
+      <p class="lead">
+        Ajusta fertilizante, temperatura, humedad y tipo de planta. Luego observa si el crecimiento es óptimo,
+        lento o riesgoso. La idea es que los estudiantes analicen datos y tomen decisiones como si estuvieran
+        diseñando una plataforma moderna de monitoreo agrícola.
+      </p>
+    </div>
+    <div class="hero-card">
+      <h2>Objetivo</h2>
+      <p>Interpretar variables clave y visualizar datos relevantes para decidir cómo mejorar el crecimiento de una planta.</p>
+      <ul>
+        <li>🧪 Química aplicada</li>
+        <li>📊 Visualización de datos</li>
+        <li>🌱 Simulación de crecimiento</li>
+        <li>🤖 Pensamiento Industria 4.0</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <div class="panel-header">
+        <h2>Controles de simulación</h2>
+        <button id="resetBtn" class="ghost-btn">Reiniciar</button>
+      </div>
+
+      <label>
+        Tipo de planta
+        <select id="plantType">
+          <option value="lechuga">Lechuga</option>
+          <option value="tomate">Tomate</option>
+          <option value="albahaca">Albahaca</option>
+          <option value="frutilla">Frutilla</option>
+        </select>
+      </label>
+
+      <label>
+        Fertilizante (g por 10 L)
+        <input type="range" id="fertilizer" min="0" max="30" value="10" />
+        <span id="fertilizerValue" class="value-pill">10 g</span>
+      </label>
+
+      <label>
+        Temperatura ambiente (°C)
+        <input type="range" id="temperature" min="5" max="35" value="20" />
+        <span id="temperatureValue" class="value-pill">20 °C</span>
+      </label>
+
+      <label>
+        Humedad (%)
+        <input type="range" id="humidity" min="20" max="100" value="70" />
+        <span id="humidityValue" class="value-pill">70 %</span>
+      </label>
+
+      <label>
+        pH estimado
+        <input type="range" id="ph" min="3" max="9" step="0.1" value="6.0" />
+        <span id="phValue" class="value-pill">6.0</span>
+      </label>
+
+      <button id="simulateBtn" class="primary-btn">Simular crecimiento</button>
+    </section>
+
+    <section class="panel dashboard">
+      <div class="panel-header">
+        <h2>Panel de resultados</h2>
+        <span id="statusBadge" class="status neutral">Esperando simulación</span>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <p class="stat-label">Índice de crecimiento</p>
+          <h3 id="growthIndex">0</h3>
+          <p class="stat-help">Escala simulada de 0 a 100</p>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-label">Estado del cultivo</p>
+          <h3 id="cropState">Sin evaluar</h3>
+          <p class="stat-help">Óptimo, lento o riesgoso</p>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-label">Concentración</p>
+          <h3 id="concentration">0 g/L</h3>
+          <p class="stat-help">Fórmula: fertilizante / 10 L</p>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-label">Recomendación</p>
+          <h3 id="recommendation">Aún no hay</h3>
+          <p class="stat-help">Ajuste sugerido por el sistema</p>
+        </article>
+      </div>
+
+      <div class="visual-grid">
+        <article class="chart-card">
+          <div class="chart-top">
+            <h3>Visual de crecimiento</h3>
+            <span id="plantEmoji" class="plant-emoji">🌱</span>
+          </div>
+          <div class="plant-area">
+            <div class="pot"></div>
+            <div id="plantStem" class="plant-stem"></div>
+            <div id="plantLeaves" class="plant-leaves">🌿</div>
+          </div>
+          <div class="meter">
+            <div id="meterFill" class="meter-fill"></div>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <h3>Resumen de variables</h3>
+          <div class="mini-bars">
+            <div class="mini-bar-wrap">
+              <span>Fertilizante</span>
+              <div class="mini-bar"><div id="barFertilizer" class="mini-bar-fill"></div></div>
+            </div>
+            <div class="mini-bar-wrap">
+              <span>Temperatura</span>
+              <div class="mini-bar"><div id="barTemperature" class="mini-bar-fill"></div></div>
+            </div>
+            <div class="mini-bar-wrap">
+              <span>Humedad</span>
+              <div class="mini-bar"><div id="barHumidity" class="mini-bar-fill"></div></div>
+            </div>
+            <div class="mini-bar-wrap">
+              <span>pH</span>
+              <div class="mini-bar"><div id="barPh" class="mini-bar-fill"></div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel insights">
+        <h2>Conclusión automática</h2>
+        <p id="insightText">
+          Ajusta las variables y presiona “Simular crecimiento” para generar el análisis.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <section class="activity-box">
+    <h2>Desafío para estudiantes</h2>
+    <ol>
+      <li>Probar al menos 3 combinaciones distintas.</li>
+      <li>Comparar cuál produce mejor crecimiento.</li>
+      <li>Explicar por qué una mezcla puede favorecer o dañar la planta.</li>
+      <li>Redactar una recomendación como si fueran diseñadores de una plataforma agrícola inteligente.</li>
+    </ol>
+  </section>
+
+  <footer class="footer">
+    <p>Actividad lista para pegar en CodePen (HTML / CSS / JS por separado).</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
